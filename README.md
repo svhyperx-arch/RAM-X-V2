@@ -39,11 +39,11 @@ An ultra-lightweight, native Windows memory utility built from scratch in **100%
     <tr>
       <td align="center">
         <strong>Dark Mode (Default)</strong><br /><br />
-        <img src="PASTE_LINK_SCREENSHOT_DARK_DISINI" alt="RAM X V2 Dark Mode" width="310" />
+        <img src="assets/%7B9907DA3B-E0D2-4EA6-9412-DCE4F64FEF7F%7D.png" alt="RAM X V2 Dark Mode" width="310" />
       </td>
       <td align="center">
         <strong>Light Mode</strong><br /><br />
-        <img src="PASTE_LINK_SCREENSHOT_LIGHT_DISINI" alt="RAM X V2 Light Mode" width="310" />
+        <img src="assets/%7B187D832C-ABE9-448E-A87C-9688989A68E8%7D.png" alt="RAM X V2 Light Mode" width="310" />
       </td>
     </tr>
   </table>
