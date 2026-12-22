@@ -21,6 +21,8 @@ An ultra-lightweight, native Windows memory utility built from scratch in **100%
 <p>
   <a href="https://github.com/svhyperx-arch/RAM-X-V2/releases/latest"><strong>Download Latest (.exe)</strong></a>
   &nbsp;•&nbsp;
+  <a href="#real-world-benchmark-before-vs-after"><strong>Benchmark</strong></a>
+  &nbsp;•&nbsp;
   <a href="#architecture--engineering"><strong>Architecture</strong></a>
   &nbsp;•&nbsp;
   <a href="#safe-auto-clean-guard"><strong>Safe Auto-Clean</strong></a>
@@ -48,6 +50,33 @@ An ultra-lightweight, native Windows memory utility built from scratch in **100%
     </tr>
   </table>
 </div>
+
+---
+
+## Real-World Benchmark (Before vs. After)
+
+Tested via Windows Task Manager on **8.0 GB DDR4** (`5.9 GB` usable) using **Ultimate 1-Click Purge**:
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <strong>Before Purge</strong><br /><br />
+        <img src="assets/%7B9755C42B-00EC-4107-9BF3-EA3EFAA50CA2%7D.png" alt="Task Manager Before Purge" width="420" />
+      </td>
+      <td align="center">
+        <strong>After 1-Click Purge</strong><br /><br />
+        <img src="assets/%7B8A2C093D-1B70-4BD6-9B8C-D737753653B3%7D.png" alt="Task Manager After Purge" width="420" />
+      </td>
+    </tr>
+  </table>
+</div>
+
+| Memory Metric | Before | After | Impact |
+| :--- | :---: | :---: | :---: |
+| **In Use** | `3.7 GB` | `1.3 GB` | **`-2.4 GB` (`-65%`)** |
+| **Available RAM** | `2.2 GB` | `4.6 GB` | **`+2.4 GB` reclaimed** |
+| **Cached Memory** | `792 MB` | `218 MB` | **`-574 MB` flushed** |
 
 ---
 
