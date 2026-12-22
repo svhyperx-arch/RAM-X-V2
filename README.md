@@ -1,68 +1,137 @@
+<div align="center">
+
+<img src="assets/logo.jpeg" alt="RAM X V2 Logo" width="115" />
+
 # RAM X V2
 
-> **ULTIMATE MEMORY ENGINE • SVHYPER-X**
+**ULTIMATE MEMORY ENGINE • ENGINEERED BY SVHYPER-X**
 
-An ultra-lightweight, native Windows memory optimizer built from scratch in **100% Pure Rust** — **no Electron, no Tauri, no WebView2, no Node.js, no `tokio`, and no `sysinfo`**.
+An ultra-lightweight, native Windows memory utility built from scratch in **100% Pure Rust** — zero Electron, zero Tauri, zero WebView2, and zero heavy async runtimes.
 
-RAM X V2 compiles to a **~3.4 MB single portable `.exe`** and idles at **~8–9 MB RAM** while providing direct Windows NT kernel memory purging, real Standby List monitoring, and a zero-micro-stutter **Safe Auto-Clean Guard**.
+<p>
+  <a href="https://github.com/svhyperx-arch/RAM-X-V2/releases/latest">
+    <img src="https://img.shields.io/github/v/release/svhyperx-arch/RAM-X-V2?style=flat-square&color=0F172A&label=Release" alt="Latest Release" />
+  </a>
+  <img src="https://img.shields.io/badge/Language-100%25%20Pure%20Rust-0F172A?style=flat-square&logo=rust&logoColor=white" alt="Pure Rust" />
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64)-0F172A?style=flat-square&logo=windows11&logoColor=white" alt="Windows x64" />
+  <img src="https://img.shields.io/badge/Binary-3.39%20MB-0F172A?style=flat-square" alt="Binary Size" />
+  <img src="https://img.shields.io/badge/Idle%20Footprint-~8%20MB%20RAM-10B981?style=flat-square" alt="Idle RAM" />
+</p>
 
----
+<p>
+  <a href="https://github.com/svhyperx-arch/RAM-X-V2/releases/latest"><strong>Download Latest (.exe)</strong></a>
+  &nbsp;•&nbsp;
+  <a href="#architecture--engineering"><strong>Architecture</strong></a>
+  &nbsp;•&nbsp;
+  <a href="#safe-auto-clean-guard"><strong>Safe Auto-Clean</strong></a>
+  &nbsp;•&nbsp;
+  <a href="#building-from-source"><strong>Build from Source</strong></a>
+</p>
 
-## Highlights
-
-- **100% Pure Rust + Native Win32/NT Syscalls** — Direct `kernel32.dll`, `advapi32.dll`, and `ntdll.dll` bindings via `windows-sys` (`GlobalMemoryStatusEx`, `NtQuerySystemInformation`, `NtSetSystemInformation`, `GetSystemTimes`, `SetSystemFileCacheSize`).
-- **Tiny Footprint** — Single stripped LTO release binary (`~3.4 MB`), `#![windows_subsystem = "windows"]` (zero console flash), runtime-loaded Windows Segoe UI typography, and compile-time pre-rendered icons (`image` used strictly in `[build-dependencies]`).
-- **True Standby List Readout** — Queries kernel `SystemMemoryListInformation` directly for accurate live **In Use**, **Standby**, and **Free** memory metrics.
-- **5-Stage Kernel Purge Pipeline** — One-click full memory flush with real-time per-stage status (`READY` / `PURGING` / `DONE`):
-  1. `Empty Working Sets`
-  2. `Empty System Working Set`
-  3. `Empty Modified Page List`
-  4. `Empty Priority 0 Standby List`
-  5. `Empty Standby List`
-- **Safe Auto-Clean Guard (Zero Micro-Stutter)** — Runs **only** Steps 4 & 5 (Standby Lists) automatically so active games and apps never stutter:
-  - Configurable RAM thresholds: `75%` | `80%` | `85%` | `90%`
-  - Mandatory **180-second (3-minute) cooldown** with live `MM:SS` countdown
-  - **CPU Load Guard** via Win32 `GetSystemTimes` — automatically pauses auto-clean whenever CPU load exceeds `85%`
-- **Compact Native UI & System Tray** — Frameless transparent `325 × 545` rounded widget with **Matte Obsidian Dark Mode** (default) & **Light Mode**, macOS-style traffic-light controls, custom embedded `DarkestCurse` title font, lightweight INI config (`%APPDATA%\RAMX\ramx_config.ini`), single-instance guard, and native system tray (**Show/Hide**, **Quick Safe Clean**, **Ultimate 1-Click Purge**, **Toggle Auto-Clean**, **Exit**).
-
----
-
-## Requirements
-
-- **OS:** Windows 10 / Windows 11 (x64)
-- **Privileges:** Administrator (embedded UAC `requireAdministrator` manifest enables `SeProfileSingleProcessPrivilege`, `SeIncreaseQuotaPrivilege`, and `SeDebugPrivilege`)
-- **Build Toolchain:** Rust (`x86_64-pc-windows-msvc`) + Visual Studio Build Tools / Windows SDK (`rc.exe`)
+</div>
 
 ---
 
-## Build & Run
+## Interface Preview
 
-```powershell
-# Run unit tests (kernel ABI, live memory query, CPU sampler, Auto-Clean guard, INI config)
-cargo test
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <strong>Dark Mode (Default)</strong><br /><br />
+        <img src="PASTE_LINK_SCREENSHOT_DARK_DISINI" alt="RAM X V2 Dark Mode" width="310" />
+      </td>
+      <td align="center">
+        <strong>Light Mode</strong><br /><br />
+        <img src="PASTE_LINK_SCREENSHOT_LIGHT_DISINI" alt="RAM X V2 Light Mode" width="310" />
+      </td>
+    </tr>
+  </table>
+</div>
 
-# Build optimized single-binary release executable
+---
+
+## Overview
+
+Most modern memory utilities suffer from an ironic flaw: relying on heavy browser runtimes (Electron / WebView) that consume hundreds of megabytes just to sit in the background.
+
+**RAM X V2** eliminates that overhead completely. Compiled directly to native Windows x64 machine code with LTO and symbol stripping, it ships as a single **3.39 MB portable executable** with an **~8 MB idle working set**—delivering real Windows NT kernel memory purging, accurate Standby List telemetry, and zero-stutter automated background protection.
+
+---
+
+## Key Highlights
+
+* **100% Pure Rust & Direct Win32/NT Syscalls** — Interfaces directly with `kernel32.dll`, `advapi32.dll`, and `ntdll.dll` (`GlobalMemoryStatusEx`, `NtQuerySystemInformation`, `NtSetSystemInformation`, `GetSystemTimes`, `SetSystemFileCacheSize`) without external runtime bloat.
+* **True Standby List Telemetry** — Queries kernel `SystemMemoryListInformation` every second for accurate real-time **In Use**, **Standby**, and **Free** physical memory readouts.
+* **5-Stage Kernel Purge Pipeline** — One-click full memory flush running asynchronously on a dedicated worker thread with live step feedback (`READY` → `PURGING` → `DONE`) and exact memory reclaimed telemetry.
+* **Safe Auto-Clean (Zero-Stutter Guard)** — Intelligent background Standby reclamation engineered specifically to avoid frame drops, hitching, or SSD thrashing during gaming and heavy workloads.
+* **Refined Native Widget UI** — Compact frameless macOS-inspired rounded window (`eframe`/`egui` Glow renderer), Dark Mode default with Light Mode toggle, native System Tray minimization (zero repaint load when hidden), and single-instance mutex focus handling.
+
+---
+
+## Architecture & Engineering
+
+### 5-Stage Kernel Purge Pipeline
+Triggered manually via **ULTIMATE 1-CLICK PURGE**, the engine executes five native Windows kernel memory operations in sequence:
+
+1. **Empty Working Sets** — Trims resident memory pages from active user-mode processes (`MemoryEmptyWorkingSets`).
+2. **Empty System Working Set** — Flushes the Windows system file cache (`SetSystemFileCacheSize`).
+3. **Empty Modified Page List** — Flushes dirty modified pages to storage and transitions them to standby (`MemoryFlushModifiedList`).
+4. **Empty Priority 0 Standby List** — Reclaims lowest-priority cached standby pages first (`MemoryPurgeLowPriorityStandbyList`).
+5. **Empty Standby List** — Releases remaining standby cache pages back into free physical memory (`MemoryPurgeStandbyList`).
+
+---
+
+## Safe Auto-Clean Guard
+
+Unlike aggressive background cleaners that cause micro-stutter by repeatedly flushing active working sets, **Safe Auto-Clean** operates under strict performance safeguards:
+
+| Safeguard | Mechanism |
+| :--- | :--- |
+| **Safe-Mode Pipeline Only** | Automatically flushes **Priority 0 Standby List** and **Standby List** only. Active working sets and modified lists are never flushed automatically. |
+| **Configurable Threshold** | Triggers only when physical RAM usage crosses your selected target (`75%`, `80%`, `85%`, or `90%`). |
+| **Cooldown Protection** | Enforces a mandatory **180-second** cooldown between automatic cleanings to prevent CPU and disk thrashing. |
+| **CPU Load Guard** | Computes live CPU utilization via Win32 `GetSystemTimes` and defers cleaning whenever CPU load exceeds **85%**. |
+
+---
+
+## Technical Specifications
+
+| Metric | Specification |
+| :--- | :--- |
+| **Core Language** | 100% Pure Rust (`#![windows_subsystem = "windows"]`) |
+| **Rendering Engine** | `eframe` / `egui` (Hardware-accelerated Glow renderer) |
+| **Executable Size** | `3.39 MB` (LTO, stripped, single portable `.exe`) |
+| **Idle Working Set** | `~8–9 MB` (zero repaint overhead while in System Tray) |
+| **Supported OS** | Windows 10 / Windows 11 (64-bit) |
+| **Required Privileges** | Administrator (embedded UAC manifest for NT memory privileges) |
+| **Config Persistence** | `%APPDATA%\RAMX\ramx_config.ini` |
+
+---
+
+## Installation & Usage
+
+### Portable Release (Recommended)
+1. Download **`ram-x-v2.exe`** from the [**Latest Release**](https://github.com/svhyperx-arch/RAM-X-V2/releases/latest).
+2. Run the executable — Windows UAC will automatically prompt for Administrator elevation to enable `SeProfileSingleProcessPrivilege` and `SeIncreaseQuotaPrivilege`.
+3. Click the **yellow minimize dot** to send RAM X V2 cleanly to the Windows System Tray (right-click the tray icon for quick actions).
+
+### Building from Source
+Requires the Rust toolchain (`x86_64-pc-windows-msvc`) and Visual Studio C++ Build Tools.
+
+```bash
+git clone [https://github.com/svhyperx-arch/RAM-X-V2.git](https://github.com/svhyperx-arch/RAM-X-V2.git)
+cd RAM-X-V2
 cargo build --release
 ```
 
-Output binary: `target\release\ram-x-v2.exe`
+The standalone release binary will be output to:
+```text
+target/release/ram-x-v2.exe
+```
 
 ---
 
-## Project Layout
-
-```text
-├── assets/
-│   ├── DarkestCurse.otf   # Embedded brand font for the "RAM X" header title
-│   └── logo.jpeg          # Source icon pre-rendered at build time into .ico + RGBA
-├── build.rs               # Embeds UAC admin manifest, PerMonitorV2 DPI, version info & icons
-├── src/
-│   ├── main.rs            # Windows subsystem entrypoint, single-instance mutex, viewport setup
-│   ├── memory.rs          # Direct Win32/NT kernel memory query, CPU sampler & 5-stage purge engine
-│   ├── autoclean.rs       # Zero-micro-stutter Safe Standby Auto-Clean guard & 180s cooldown
-│   ├── config.rs          # Zero-dependency plain-text INI persistence (%APPDATA%\RAMX\ramx_config.ini)
-│   ├── icon.rs            # Compile-time pre-rendered squircle RGBA assets (32/64/96px)
-│   ├── tray.rs            # Native Windows system tray menu, live tooltip & zero-overhead hide
-│   └── ui.rs              # Compact 325×545 frameless egui Glow UI with Dark & Light themes
-└── Cargo.toml             # Minimal dependencies + size/LTO release profile
-```
+<div align="center">
+  <sub>Engineered and maintained by <strong>SVHYPER-X</strong> • Built with precision in Pure Rust.</sub>
+</div>
